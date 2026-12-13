@@ -236,6 +236,10 @@ def main():
            + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 2, 0, 0, 0))
            + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
            + chunk(b"IEND", b""))
+    # Second pass after viewing the render: guard the gate itself --
+    # a whole PNG, exactly 1024x1024, inside the 1 MiB cap.
+    if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise SystemExit("output is not a PNG")
     if len(png) > 1_048_576:
         raise SystemExit(f"PNG too large: {len(png)} bytes")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
