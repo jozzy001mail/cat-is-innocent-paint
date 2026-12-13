@@ -1,0 +1,1 @@
+{"description":"One image: a haloed cat, a tipped blue paint can, and a pawprint trail to its blue paw","license":"MIT","main":"main.py","name":"cat-is-innocent-paint","private":true,"scripts":{"start":"python3 main.py"},"version":"1.0.0"}
